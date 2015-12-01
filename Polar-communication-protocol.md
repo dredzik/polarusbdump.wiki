@@ -3,10 +3,6 @@ Packet
     00 - type (0x00 read, 0x01 write)
     01 - data size << 2 & has more
     xx - data
-    63 - 0x00 delimiter // TODO: check if this is really a delimiter
-                        // when we recv packet, verify that max data size is 61 and not 62
-                        // if not, drop the delimiter and increase max data size
-                        // (I haven't met with request packet longer that 60 bytes)
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
