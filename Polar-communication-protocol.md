@@ -1,9 +1,9 @@
 Packet
 
-`00 - type (0x00 read, 0x01 write)`
-`01 - data size << 2 & has more`
-`xx - data`
-`63 - 0x00 delimiter`
+    00 - type (0x00 read, 0x01 write)
+    01 - data size << 2 & has more
+    xx - data
+    63 - 0x00 delimiter
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
