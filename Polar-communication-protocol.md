@@ -23,10 +23,10 @@ Packet
 
 (ZZ) Blob data (sum of all blobs)
 
-    01 - unknown
-    02 - unknown
+    01 - unknown (0x00)
+    02 - unknown (0x00)
     aa - binary data or proto message
-    aa+1 - unknown
+    aa+1 - unknown (0x00)
 
 Protocol buffers
 
