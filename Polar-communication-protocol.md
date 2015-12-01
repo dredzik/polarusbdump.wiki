@@ -65,4 +65,6 @@ PART part
 
     00 -> message size
     01 -> unknown (0x00)
-    02 ->
+    DD -> data
+    DD+1 -> unknown (0x00)
+    DD+2 -> unknown (?)
