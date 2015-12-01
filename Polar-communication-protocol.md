@@ -32,6 +32,8 @@ Packet
     aa - binary data or proto message
     aa+1 - unknown
 
+Protocol buffers
+
     message CommandMessage {
         required CommandType type = 1;
         required string path = 2;
