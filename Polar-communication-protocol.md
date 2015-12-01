@@ -1,24 +1,23 @@
 Packet
 
     00 - type (0x00 read, 0x01 write)
-    01 - data size << 2 & has more
+    01 - (data size + 1) << 2 & has more
+    02 - sequence number
     xx - data
+
+(XX) Ack (has more = true)
+
+    Empty packet - no more data
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
-    00   - unknown (0x00)         // TODO: sequence number?
-    01   - yy.length              // TODO: sum of yy and blob
-    02   - unknown (0x00)         // TODO: second byte for length?
+    00   - yy.length              // TODO: sum of yy and blob
+    01   - unknown (0x00)         // TODO: second byte for length?
     yy   - proto message
     yy+1 - unknown (0x00)         // blob in write command
 
-(XX) Ack data (type = 0x01, has more = true, data size = 1)
-
-    00 - sequence number (unsigned)
-
 (XX) Response data (type = 0x00, data size = zz.size + 1)
 
-    00 - sequence number (unsigned)
     zz - blob
 
 (ZZ) Blob data (sum of all blobs)
