@@ -31,3 +31,14 @@ Packet
     02 - unknown
     aa - binary data or proto message
     aa+1 - unknown
+
+    message CommandMessage {
+        required CommandType type = 1;
+        required string path = 2;
+    }
+
+    enum CommandType {
+        READ = 0;
+        WRITE = 1; // CREATE_DIR?
+        DELETE = 3;
+    }
