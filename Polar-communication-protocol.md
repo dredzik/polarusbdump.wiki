@@ -10,11 +10,11 @@ Packet
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
-    00   - unknown (0x00)
-    01   - proto message length
-    02   - unknown (0x00)
+    00   - unknown (0x00)         // TODO: sequence number?
+    01   - yy.length              // TODO: sum of yy and blob
+    02   - unknown (0x00)         // TODO: second byte for length?
     yy   - proto message
-    yy+1 - unknown (0x00)
+    yy+1 - unknown (0x00)         // blob in write command
 
 (XX) Ack data (type = 0x01, has more = true, data size = 1)
 
@@ -41,6 +41,6 @@ Protocol buffers
 
     enum CommandType {
         READ = 0;
-        WRITE = 1; // CREATE_DIR?
+        WRITE = 1;
         DELETE = 3;
     }
