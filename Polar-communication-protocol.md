@@ -18,12 +18,8 @@ Packet
 
 (XX) Response data (type = 0x00, data size = zz.size + 1)
 
-    zz - blob
-
-(ZZ) Blob data (sum of all blobs)
-
+    00 - unknown (0x00)
     01 - unknown (0x00)
-    02 - unknown (0x00)
     aa - binary data or proto message
     aa+1 - unknown (0x00)
 
