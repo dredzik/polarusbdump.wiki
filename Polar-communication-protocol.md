@@ -1,31 +1,30 @@
 Packet
 
-00	- type (0x00 read, 0x01 write)
-01	- data size << 2 & has more
-xx	- data
-63	- 0x00 delimiter
-
+`00 - type (0x00 read, 0x01 write)`
+`01 - data size << 2 & has more`
+`xx - data`
+`63 - 0x00 delimiter`
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
-00		- unknown (0x00)
-01		- proto message length
-02		- unknown (0x00)
-yy 		- proto message
-yy+1	- unknown (0x00)
-
+`00   - unknown (0x00)
+`01   - proto message length
+`02   - unknown (0x00)
+`yy   - proto message
+`yy+1 - unknown (0x00)
 
 (XX) Ack data (type = 0x01, has more = true, data size = 1)
-00		- sequence number (unsigned)
 
+`00 - sequence number (unsigned)
 
 (XX) Response data (type = 0x00, data size = zz.size + 1)
-00		- sequence number (unsigned)
-zz		- blob
 
+`00 - sequence number (unsigned)
+`zz - blob
 
 (ZZ) Blob data (sum of all blobs)
-01		- unknown
-02		- unknown
-aa		- binary data or proto message
-aa+1	- unknown
+
+`01 - unknown
+`02 - unknown
+`aa - binary data or proto message
+`aa+1 - unknown
