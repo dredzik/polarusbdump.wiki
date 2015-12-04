@@ -39,3 +39,5 @@ All request messages send to device are binary messages encoded using Google Pro
         WRITE = 1;
         DELETE = 3;
     }
+
+Debug notes: When reading a nonexistent directory or file, read response message contains three bytes: 0x67 0x00 0x01.
