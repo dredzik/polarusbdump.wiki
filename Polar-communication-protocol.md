@@ -3,31 +3,31 @@ Polar M400 and V800 smart watch communicates over USB HID communication protocol
 HID Packet 
 
     00 - type (0x00 read, 0x01 write)
-    01 - (data size + 1) << 2 & more
+    01 - (data size + 1) << 2 & more // data size +1 for sequence number
     02 - sequence number
     xx - data
 
 HID Ack 
 
     00 - type (0x00 read, 0x01 write)
-    01 - 1 << 2 & 1 (0x05)
+    01 - 1 << 2 & 1 (0x05) // data size = 1 for sequence number
     02 - sequence number
 
-(XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
+READ request message send to the device looks like this:
 
-    00   - yy.length              // TODO: sum of yy and blob
-    01   - unknown (0x00)         // TODO: second byte for length?
+    00   - yy.length
+    01   - unknown (0x00)
     yy   - proto message
-    yy+1 - unknown (0x00)         // blob in write command
+    yy+1 - unknown (0x00)
 
-(XX) Response data (type = 0x00, data size = zz.size + 1)
+READ response message received from the device looks like this:
 
     00 - unknown (0x00)
     01 - unknown (0x00)
-    aa - binary data or proto message
+    aa - binary data if reading file, proto message if reading directory
     aa+1 - unknown (0x00)
 
-Protocol buffers
+All request messages send to device are binary messages encoded using Google Protocol Buffers library with definition like this:
 
     message CommandMessage {
         required CommandType type = 1;
