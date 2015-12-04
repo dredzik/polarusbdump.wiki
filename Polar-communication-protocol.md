@@ -1,4 +1,4 @@
-Polar M400 and V800 smart watch communicates over USB HID communication protocol. You can use any HID library that supports sending and receiving 64 byte reports with USB HID device. Polar uses those reports to send multipart messages. Messages are split into packets of 64 bytes. Every packet excluding the last one has to set the "more" flag to true. Every packet with "more" flag set to true must be acknowledged by other side of the communication by sending Ack packet, with the same sequence number as the original packet.
+Polar M400 and V800 smart watch communicates over USB HID communication protocol. You can use any HID library that supports sending and receiving 64 byte reports with USB HID device. Polar uses those reports to send multipart messages. Messages are split into packets of 61 bytes (64 byte packet - 3 bytes for packet header). Every packet excluding the last one has to set the "more" flag to true. Every packet with "more" flag set to true must be acknowledged by other side of the communication by sending Ack packet, with the same sequence number as the original packet.
 
 HID Packet 
 
