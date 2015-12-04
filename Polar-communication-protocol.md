@@ -1,13 +1,17 @@
-Packet
+Polar M400 and V800 smart watch communicates over USB HID communication protocol. You can use any HID library that supports sending and receiving 64 byte reports with USB HID device. Polar uses those reports to send multipart messages. Messages are split into packets of 64 bytes. Every packet excluding the last one has to set the "more" flag to true. Every packet with "more" flag set to true must be acknowledged by other side of the communication by sending Ack packet, with the same sequence number as the original packet.
+
+HID Packet 
 
     00 - type (0x00 read, 0x01 write)
-    01 - (data size + 1) << 2 & has more
+    01 - (data size + 1) << 2 & more
     02 - sequence number
     xx - data
 
-(XX) Ack (has more = true)
+HID Ack 
 
-    Empty packet - no more data
+    00 - type (0x00 read, 0x01 write)
+    01 - 1 << 2 & 1 (0x05)
+    02 - sequence number
 
 (XX) Request data (type = 0x01, has more = false, data size = yy.size + 4)
 
